@@ -1,29 +1,24 @@
+import Link from "next/link";
+import BusinessCard from "@/components/BusinessCard";
+import { businesses } from "@/content/businesses";
+
 export default function Home() {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden">
-      {/* Animated background shapes (decoration only) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="animate-float absolute -top-32 -left-32 h-112 w-md rounded-full bg-brand-500/30 blur-3xl" />
-        <div className="animate-float-slow absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-sky-300/40 blur-3xl" />
-      </div>
-
-      <main className="mx-auto max-w-3xl px-6 py-24 sm:py-32">
-        <p className="animate-fade-up inline-block rounded-full border border-line bg-white/70 px-4 py-1 text-sm font-medium text-muted backdrop-blur">
+    <main id="main" className="mx-auto max-w-5xl px-6 pb-24">
+      <section className="py-20 sm:py-28">
+        <p className="animate-fade-up inline-block rounded-full border border-line bg-surface px-4 py-1 text-sm font-medium text-muted">
           Build what fits you
         </p>
 
         <h1
-          className="animate-fade-up mt-6 text-5xl font-bold tracking-tight sm:text-7xl"
+          className="animate-fade-up mt-6 max-w-3xl text-5xl font-bold tracking-tight sm:text-7xl"
           style={{ animationDelay: "100ms" }}
         >
-          What can you build?
+          What can you <span className="text-brand-400">build?</span>
         </h1>
 
         <p
-          className="animate-fade-up mt-6 text-lg text-muted"
+          className="animate-fade-up mt-6 max-w-2xl text-lg text-muted"
           style={{ animationDelay: "200ms" }}
         >
           Tell us your budget, skills, time and resources. Bizi will show you
@@ -34,14 +29,31 @@ export default function Home() {
           className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row"
           style={{ animationDelay: "300ms" }}
         >
-          <button className="rounded-full bg-ink px-7 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-lg active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+          <Link
+            href="/businesses"
+            className="rounded-full bg-brand-400 px-7 py-3 text-center font-semibold text-canvas transition duration-200 hover:-translate-y-0.5 hover:bg-brand-300 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+          >
             Find My Business
-          </button>
-          <button className="rounded-full border border-line bg-white/70 px-7 py-3 font-semibold backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+          </Link>
+          <Link
+            href="/businesses"
+            className="rounded-full border border-line bg-surface px-7 py-3 text-center font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+          >
             Explore Roadmaps
-          </button>
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section aria-labelledby="popular-heading">
+        <h2 id="popular-heading" className="text-2xl font-semibold">
+          Popular businesses
+        </h2>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {businesses.map((business) => (
+            <BusinessCard key={business.slug} business={business} />
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
