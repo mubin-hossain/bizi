@@ -1,14 +1,6 @@
 import Link from "next/link";
+import { categoryLabels } from "@/content/categories";
 import type { Business } from "@/content/types";
-
-const categoryLabels: Record<Business["category"], string> = {
-  digital: "Digital",
-  clothing: "Clothing",
-  food: "Food",
-  education: "Education",
-  agriculture: "Agriculture",
-  bangladesh: "Bangladesh-specific",
-};
 
 function formatTaka(amount: number) {
   return "৳" + amount.toLocaleString("en-US");

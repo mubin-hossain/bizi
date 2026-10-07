@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BusinessCard from "@/components/BusinessCard";
+import BusinessExplorer from "@/components/BusinessExplorer";
 import { businesses } from "@/content/businesses";
 
 export const metadata: Metadata = {
@@ -20,10 +20,8 @@ export default function BusinessesPage() {
         how long it takes to get your first customer.
       </p>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {businesses.map((business) => (
-          <BusinessCard key={business.slug} business={business} />
-        ))}
+      <div className="mt-10">
+        <BusinessExplorer businesses={businesses} />
       </div>
     </main>
   );
