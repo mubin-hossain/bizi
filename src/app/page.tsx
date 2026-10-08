@@ -45,10 +45,18 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="popular-heading">
-        <h2 id="popular-heading" className="text-2xl font-semibold">
-          Popular businesses
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="popular-heading" className="text-2xl font-semibold">
+            Popular businesses
+          </h2>
+          <Link
+            href="/businesses"
+            className="rounded-md text-sm font-medium text-muted transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+          >
+            View all →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {businesses.map((business) => (
             <BusinessCard key={business.slug} business={business} />
           ))}

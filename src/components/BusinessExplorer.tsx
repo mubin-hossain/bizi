@@ -81,19 +81,19 @@ export default function BusinessExplorer({
         ))}
       </div>
 
-      <p aria-live="polite" className="mt-8 text-sm text-muted">
+      <p aria-live="polite" className="mt-6 text-sm text-muted">
         {filtered.length} {filtered.length === 1 ? "business" : "businesses"}{" "}
         found
       </p>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((business) => (
             <BusinessCard key={business.slug} business={business} />
           ))}
         </div>
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-line p-10 text-center">
+        <div className="mt-3 rounded-2xl border border-dashed border-line p-10 text-center">
           <p className="font-semibold">No businesses match your search.</p>
           <p className="mt-2 text-muted">
             Try a different word, or show everything again.

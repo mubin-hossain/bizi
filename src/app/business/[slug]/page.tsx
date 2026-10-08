@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businesses } from "@/content/businesses";
 import { categoryLabels } from "@/content/categories";
+import { getRoadmap } from "@/content/roadmaps";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -46,6 +47,8 @@ export default async function BusinessPage({ params }: Props) {
   const nameWords = business.name.split(" ");
   const lastWord = nameWords.pop();
   const firstWords = nameWords.join(" ");
+
+  const roadmap = getRoadmap(business.slug);
 
   const facts = [
     { label: "Starting capital", value: formatTaka(business.startingCapital) },
@@ -168,12 +171,28 @@ export default async function BusinessPage({ params }: Props) {
         <p className="mt-3 text-muted">{business.revenueModel}</p>
       </section>
 
-      <section className="mt-16 rounded-2xl border border-dashed border-line p-8 text-center">
-        <h2 className="text-xl font-semibold">Step-by-step roadmap</h2>
-        <p className="mt-2 text-muted">
-          The roadmap for this business is coming soon.
-        </p>
-      </section>
+      {roadmap ? (
+        <section className="mt-16 rounded-2xl border border-line bg-surface p-8 text-center">
+          <h2 className="text-xl font-semibold">Step-by-step roadmap</h2>
+          <p className="mt-2 text-muted">
+            {roadmap.stages.length} stages to take you from idea to your first
+            customer.
+          </p>
+          <Link
+            href={`/roadmap/${business.slug}`}
+            className="mt-6 inline-block rounded-full bg-brand-400 px-7 py-3 font-semibold text-canvas transition duration-200 hover:-translate-y-0.5 hover:bg-brand-300 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+          >
+            View roadmap
+          </Link>
+        </section>
+      ) : (
+        <section className="mt-16 rounded-2xl border border-dashed border-line p-8 text-center">
+          <h2 className="text-xl font-semibold">Step-by-step roadmap</h2>
+          <p className="mt-2 text-muted">
+            The roadmap for this business is coming soon.
+          </p>
+        </section>
+      )}
     </main>
   );
 }
