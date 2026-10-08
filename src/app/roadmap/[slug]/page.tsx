@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import RoadmapView from "@/components/RoadmapView";
 import { businesses } from "@/content/businesses";
 import { getRoadmap } from "@/content/roadmaps";
+import { createClient } from "@/lib/supabase/server";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -53,6 +54,20 @@ export default async function RoadmapPage({ params }: Props) {
     );
   }
 
+  // Find out who is logged in and which tasks they have completed
+  const supabase = await createClient();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const isLoggedIn = Boolean(claimsData?.claims);
+
+  let completedIds: string[] = [];
+  if (isLoggedIn) {
+    const { data } = await supabase
+      .from("task_progress")
+      .select("task_id")
+      .eq("business_slug", slug);
+    completedIds = (data ?? []).map((row) => row.task_id as string);
+  }
+
   const totalTasks = roadmap.stages.reduce(
     (sum, stage) => sum + stage.tasks.length,
     0,
@@ -78,8 +93,12 @@ export default async function RoadmapPage({ params }: Props) {
         </p>
       </header>
 
-      <div className="mt-14">
-        <RoadmapView roadmap={roadmap} />
+      <div className="mt-12">
+        <RoadmapView
+          roadmap={roadmap}
+          isLoggedIn={isLoggedIn}
+          initialCompleted={completedIds}
+        />
       </div>
     </main>
   );
