@@ -56,8 +56,8 @@ export default function AuthForm({ mode }: Props) {
       }
     }
 
-    // Success: go to the homepage for now
-    router.push("/");
+    // Success: go to the dashboard
+    router.push("/dashboard");
     router.refresh();
   }
 

@@ -7,3 +7,7 @@ const roadmaps: Roadmap[] = [socialMediaManagement];
 export function getRoadmap(slug: string): Roadmap | undefined {
   return roadmaps.find((roadmap) => roadmap.businessSlug === slug);
 }
+
+export function getAllRoadmaps(): Roadmap[] {
+  return roadmaps;
+}
